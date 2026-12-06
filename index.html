@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Hilo Vivo — Comunidad y Formato Adaptable</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra lateral de Círculos (Comunidades) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>El Hilo Vivo</h1>
+      </div>
+
+      <p class="section-label">Tus Círculos</p>
+      <nav id="circles-list" class="circles-list"></nav>
+
+      <button id="btn-new-circle" class="btn-outline">+ Crear Círculo</button>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="feed-tabs">
+          <button class="tab-btn active" data-feed="circle">Mi Círculo</button>
+          <button class="tab-btn" data-feed="explore">Explorar</button>
+        </div>
+
+        <div class="active-circle-badge" id="active-circle-header">
+          Cargando círculo...
+        </div>
+      </header>
+
+      <!-- Compositor Multi-Formato -->
+      <section class="composer-card">
+        <div class="composer-formats">
+          <button type="button" class="format-chip active" data-format="clip">⚡ Clip Corto</button>
+          <button type="button" class="format-chip" data-format="gallery">🖼️ Galería / Historia</button>
+          <button type="button" class="format-chip" data-format="long_video">🎬 Video Largo</button>
+        </div>
+
+        <input
+          type="text"
+          id="thread-title"
+          class="input-field"
+          placeholder="Título del hilo o tema que quieres abrir..."
+        />
+
+        <textarea
+          id="thread-body"
+          class="textarea-field"
+          rows="2"
+          placeholder="Comparte la idea inicial. Luego tú o la comunidad podrán profundizar en este mismo hilo..."
+        ></textarea>
+
+        <div class="composer-footer">
+          <input
+            type="text"
+            id="thread-media"
+            class="input-field media-input"
+            placeholder="URL opcional de imagen o video (o deja vacío para demo)"
+          />
+          <button id="btn-publish" class="btn-primary">Publicar Hilo</button>
+        </div>
+      </section>
+
+      <!-- Feed de Hilos Vivos -->
+      <section id="feed-container" class="feed-container"></section>
+    </main>
+  </div>
+
+  <!-- Modal para profundizar / responder dentro de un hilo -->
+  <div id="reply-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-thread-title">Continuar el Hilo Vivo</h3>
+        <button id="btn-close-modal" class="btn-icon">✕</button>
+      </div>
+
+      <div class="composer-formats">
+        <button type="button" class="reply-format-chip active" data-format="clip">⚡ Responder con Clip</button>
+        <button type="button" class="reply-format-chip" data-format="gallery">🖼️ Sumar Galería</button>
+        <button type="button" class="reply-format-chip" data-format="long_video">🎬 Profundizar (Video Largo)</button>
+      </div>
+
+      <textarea
+        id="reply-body"
+        class="textarea-field"
+        rows="3"
+        placeholder="Aporta contexto, una respuesta en clip o una explicación profunda..."
+      ></textarea>
+
+      <div class="modal-actions">
+        <button id="btn-submit-reply" class="btn-primary">Añadir al Hilo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
